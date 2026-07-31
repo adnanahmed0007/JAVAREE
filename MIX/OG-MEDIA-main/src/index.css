@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: "Orbitron", "Bebas Neue", "Anton", "Avenir Next", sans-serif;
+  --font-sans: "Inter", "Poppins", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #000000;
+  font-family: var(--font-sans);
+  color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 22px 75px rgba(34, 211, 238, 0.18);
+  }
+}
+
+@keyframes text-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes copy-glow {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes image-pan {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.02) translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out 1s infinite;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 3.8s ease-in-out 1.2s infinite;
+}
+
+.animate-text-shift {
+  animation: text-shift 6s ease-in-out infinite;
+}
+
+.animate-copy-glow {
+  animation: copy-glow 4s ease-in-out 1.4s infinite;
+}
+
+.animate-image-pan {
+  animation: image-pan 8s ease-in-out 1.2s infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
